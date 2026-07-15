@@ -1,0 +1,86 @@
+.new-signal-alert {
+  position: fixed;
+  z-index: 30;
+  top: 72px;
+  right: max(18px, calc((100vw - min(1600px, 98vw)) / 2));
+  width: min(430px, calc(100vw - 28px));
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--up);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #123a31 0%, #101820 72%);
+  box-shadow: 0 0 0 4px #25d69522, 0 18px 55px #000a;
+  animation: alert-enter .35s ease-out, alert-pulse 1.4s ease-in-out infinite;
+}
+
+.new-signal-alert.down {
+  border-color: var(--down);
+  background: linear-gradient(135deg, #482026 0%, #101820 72%);
+  box-shadow: 0 0 0 4px #ff647022, 0 18px 55px #000a;
+}
+
+.new-signal-alert.hidden { display: none; }
+.alert-beacon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--up);
+  color: #06120e;
+  font-size: 28px;
+  font-weight: 900;
+}
+.new-signal-alert.down .alert-beacon { background: var(--down); color: #21080b; }
+.alert-content { min-width: 0; }
+.alert-content > span { color: #b9c7d0; font-size: 11px; letter-spacing: .08em; }
+.alert-content > strong {
+  display: block;
+  margin: 1px 0;
+  color: var(--up);
+  font-size: 28px;
+  line-height: 1.05;
+}
+.new-signal-alert.down .alert-content > strong { color: var(--down); }
+.alert-content p { margin: 3px 0 1px; }
+.alert-content small { color: var(--muted); }
+.new-signal-alert button {
+  align-self: end;
+  padding: 7px 10px;
+  border: 1px solid #ffffff38;
+  border-radius: 8px;
+  background: #ffffff12;
+  color: var(--text);
+  cursor: pointer;
+}
+.new-signal-alert button:hover { background: #ffffff22; }
+
+.signal-card.fresh-signal {
+  border-color: var(--up);
+  box-shadow: inset 0 0 0 1px #25d69566, 0 0 28px #25d69530;
+}
+.signal-card.fresh-signal.down {
+  border-color: var(--down);
+  box-shadow: inset 0 0 0 1px #ff647066, 0 0 28px #ff647030;
+}
+
+@keyframes alert-enter {
+  from { opacity: 0; transform: translateY(-14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes alert-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+@media (max-width: 760px) {
+  .new-signal-alert { top: 62px; right: 14px; grid-template-columns: 42px 1fr; }
+  .new-signal-alert button { grid-column: 1 / -1; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-signal-alert { animation: none; }
+}

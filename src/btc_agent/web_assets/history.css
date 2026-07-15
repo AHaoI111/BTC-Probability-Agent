@@ -1,0 +1,22 @@
+/* The history panel scrolls independently so the dashboard remains one screen. */
+.history-frame {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #465568 #131b24;
+}
+
+.history-frame::-webkit-scrollbar { width: 8px; }
+.history-frame::-webkit-scrollbar-track { background: #131b24; }
+.history-frame::-webkit-scrollbar-thumb {
+  background: #465568;
+  border-radius: 8px;
+}
+
+.history-frame table { height: auto; }
+.history-frame thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+.history-frame tbody tr { height: 22px; }

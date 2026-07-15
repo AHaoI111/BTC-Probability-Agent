@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BTC 事件概率智能体</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/history.css">
+  <link rel="stylesheet" href="/static/signal-alert.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">₿</span>
+        <div><p>EVENT SIGNAL OBSERVER</p><h1>BTC 事件概率智能体</h1></div>
+      </div>
+      <div id="status" class="status">连接中</div>
+    </header>
+
+    <section id="error" class="error hidden"></section>
+
+    <section class="monitor-strip card">
+      <div><span>监控模式</span><b id="monitorMode">--</b></div>
+      <div><span>实时状态</span><b id="monitorStatus">--</b></div>
+      <div><span>综合分数</span><b id="monitorScore">--</b></div>
+      <div><span>连续确认</span><b id="monitorConfirmation">--</b></div>
+      <div><span>主动成交流</span><b id="monitorFlow">--</b></div>
+      <div><span>深度失衡</span><b id="monitorDepth">--</b></div>
+    </section>
+
+    <section class="workspace">
+      <article class="signal-card card">
+        <div class="signal-head">
+          <div><span class="label">最新参考方向</span><strong id="direction" class="direction">等待信号</strong></div>
+          <div class="confidence-badge">10分钟事件</div>
+        </div>
+
+        <div class="probabilities">
+          <div><span>看多</span><b id="pUp">--</b><i><em id="upBar"></em></i></div>
+          <div><span>看空</span><b id="pDown">--</b><i><em id="downBar"></em></i></div>
+        </div>
+
+        <div class="signal-meta">
+          <div><span>参考价格</span><b id="entry">--</b></div>
+          <div><span>距离结算</span><b id="countdown">--</b></div>
+          <div><span>模型</span><b id="model">--</b></div>
+        </div>
+
+        <div class="summary-block">
+          <span class="label">判断摘要</span>
+          <p id="thesis">尚未生成符合门槛的事件信号。</p>
+        </div>
+
+        <div class="evidence-grid">
+          <section><span class="label">支持证据</span><ul id="evidence"><li>等待事件信号</li></ul></section>
+          <section><span class="label risk">冲突与风险</span><ul id="conflicts"><li>等待事件信号</li></ul></section>
+        </div>
+
+        <p class="disclaimer">仅供研究与手动决策参考，系统不会自动下单。</p>
+      </article>
+
+      <section class="insight-column">
+        <section class="stats-grid">
+          <article class="metric card"><span>已结算</span><b id="count">0</b></article>
+          <article class="metric card"><span>命中率</span><b id="accuracy">--</b></article>
+          <article class="metric card"><span>多数类基准</span><b id="baseline">--</b></article>
+          <article class="metric card"><span>Brier</span><b id="brier">--</b></article>
+          <article class="metric card"><span>Log Loss</span><b id="logloss">--</b></article>
+          <article class="metric card"><span>校准误差</span><b id="ece">--</b></article>
+        </section>
+
+        <section class="calibration-card card">
+          <div class="section-heading"><h2>概率校准</h2><small>预测信心 / 实际命中率</small></div>
+          <div id="calibration" class="calibration"><span>等待已结算样本</span></div>
+        </section>
+
+        <section class="table-card card">
+          <div class="section-heading"><h2>候选事件审计</h2><small>最近5条 · 完整记录保存在数据库</small></div>
+          <div class="table-frame">
+            <table><thead><tr><th>时间</th><th>方向</th><th>分数</th><th>状态</th><th>概率</th><th>说明</th></tr></thead><tbody id="candidates"></tbody></table>
+          </div>
+        </section>
+
+        <section class="table-card card">
+          <div class="section-heading"><h2>预测历史</h2><small>最近50条 · 表格内滚动查看</small></div>
+          <div class="table-frame history-frame">
+            <table><thead><tr><th>时间</th><th>方向</th><th>概率</th><th>参考价</th><th>结算价</th><th>策略</th><th>结果</th></tr></thead><tbody id="history"></tbody></table>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <aside id="newSignalAlert" class="new-signal-alert hidden" role="alert" aria-live="assertive">
+    <div class="alert-beacon">!</div>
+    <div class="alert-content">
+      <span>发现新的手动参考信号</span>
+      <strong id="alertDirection">--</strong>
+      <p><b id="alertProbability">--</b> · 参考价 <b id="alertPrice">--</b></p>
+      <small id="alertTime">--</small>
+    </div>
+    <button id="ackSignal" type="button">我知道了</button>
+  </aside>
+  <script src="/static/app.js"></script>
+</body>
+</html>
