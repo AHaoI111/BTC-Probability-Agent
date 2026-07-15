@@ -175,7 +175,6 @@ Score =
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m pip install -e .
 Copy-Item .env.example .env
 ```
 
@@ -183,7 +182,6 @@ Copy-Item .env.example .env
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pip install -e .
 cp .env.example .env
 ```
 
